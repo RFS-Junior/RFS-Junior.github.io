@@ -1,0 +1,86 @@
+---
+import type { SiteContent } from '../data/types';
+import { resolveHref } from '../lib/url';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { t } = Astro.props;
+const e = t.experience;
+const resumes = e.resumes.filter((resume) => resume.href.trim() !== '');
+---
+
+<section id={e.id} class="section section--white" aria-labelledby={`${e.id}-titulo`}>
+  <div class="container">
+    <div class="head-row">
+      <div class="section-head">
+        <h2 id={`${e.id}-titulo`} class="h2">{e.title}</h2>
+        <p class="intro">{e.intro}</p>
+      </div>
+      {resumes.length > 0 && (
+        <div class="actions">
+          {resumes.map((resume, index) => (
+            <a class={index === 0 ? 'btn btn--dark' : 'btn btn--outline'} href={resolveHref(resume.href)}>
+              {resume.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <ol class="timeline" aria-label={t.ui.careerLabel}>
+      {e.jobs.map((job) => (
+        <li class="row">
+          <p class="rail date">{job.dates}</p>
+          <div class="row__content">
+            <h3 class="role">{job.role}</h3>
+            <p class="org">{job.org}</p>
+            <p class="desc">{job.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="block">
+      <h3 class="rail-title">{e.earlyTitle}</h3>
+      <ul class="block__content grid-2">
+        {e.early.map((item) => (
+          <li class="entry">
+            <p class="entry__title">{item.title}</p>
+            <p class="entry__meta">{item.meta}</p>
+            <p class="entry__text">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3 class="rail-title">{e.eduTitle}</h3>
+      <div class="block__content split">
+        <div class="split__main">
+          <h4 class="label">{e.eduLabel}</h4>
+          <ul class="list">
+            {e.education.map((item) => (
+              <li>
+                <p class="entry__title">{item.title}</p>
+                <p class="list__text">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="split__side">
+          <h4 class="label">{e.langLabel}</h4>
+          <dl class="list langs">
+            {e.languages.map((language) => (
+              <div>
+                <dt>{language.name}</dt>
+                <dd>{language.level}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

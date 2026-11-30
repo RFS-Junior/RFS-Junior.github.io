@@ -1,0 +1,80 @@
+---
+import type { SiteContent } from '../data/types';
+import { URLS } from '../data/shared';
+import TopicMap from './TopicMap.astro';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { t } = Astro.props;
+const p = t.projects;
+const f = p.feature;
+---
+
+<section id={p.id} class="section section--page" aria-labelledby={`${p.id}-titulo`}>
+  <div class="container">
+    <div class="section-head">
+      <h2 id={`${p.id}-titulo`} class="h2">{p.title}</h2>
+      <p class="intro">{p.intro}</p>
+    </div>
+
+    <article class="feature" aria-labelledby="destaque-titulo">
+      <div class="feature__top">
+        <div class="feature__main">
+          <div class="title-group">
+            <h3 id="destaque-titulo" class="feature__title">{f.title}</h3>
+            <p class="meta">{f.meta}</p>
+          </div>
+          <p class="feature__subtitle">{f.subtitle}</p>
+          <p class="measure">{f.text}</p>
+          <div class="metrics">
+            {f.metrics.map((metric) => (
+              <div class="metric">
+                <p class="metric__value"><span class="marker">{metric.value}</span></p>
+                <p class="metric__label">{metric.label}</p>
+              </div>
+            ))}
+          </div>
+          <p class="note">{f.note}</p>
+        </div>
+
+        <figure class="figure">
+          <div class="figure__tile">
+            <TopicMap ariaLabel={f.figure.ariaLabel} labels={f.figure.labels} />
+          </div>
+          <figcaption class="figcaption">
+            {f.figure.captionBefore}<a href={URLS.eniac2025}>{f.figure.captionLink}</a>{f.figure.captionAfter}
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="streams">
+        {f.streams.map((stream) => (
+          <div class="stream">
+            <h4 class="h4">{stream.title}</h4>
+            <p class="small-text">{stream.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <ul class="chips" aria-label={t.ui.techLabel}>
+        {f.tech.map((name) => <li class="chip">{name}</li>)}
+      </ul>
+    </article>
+
+    <div class="subhead">
+      <h3 class="h3">{p.otherTitle}</h3>
+      <p class="subnote">{p.otherNote}</p>
+    </div>
+    <div class="cards">
+      {p.cards.map((card) => (
+        <article class="card">
+          <h4 class="card__title">{card.title}</h4>
+          <p class="card__meta">{card.meta}</p>
+          <p class="card__text">{card.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

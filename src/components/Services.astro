@@ -1,0 +1,32 @@
+---
+import type { SiteContent } from '../data/types';
+import ServiceIcon from './ServiceIcon.astro';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { t } = Astro.props;
+const s = t.services;
+---
+
+<section id={s.id} class="section section--white" aria-labelledby={`${s.id}-titulo`}>
+  <div class="container">
+    <div class="section-head">
+      <h2 id={`${s.id}-titulo`} class="h2">{s.title}</h2>
+      <p class="intro">{s.intro}</p>
+    </div>
+    <div class="services">
+      {s.items.map((item) => (
+        <article class="service">
+          <div class="service__head">
+            <ServiceIcon name={item.icon} />
+            <h3 class="service__title">{item.title}</h3>
+          </div>
+          <p>{item.text}</p>
+          <p class="example"><strong>{t.ui.exampleLabel}</strong> {item.example}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

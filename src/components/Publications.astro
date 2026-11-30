@@ -1,0 +1,82 @@
+---
+import type { SiteContent } from '../data/types';
+import { AUTHOR_NAME } from '../data/shared';
+import { withBase } from '../lib/url';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { t } = Astro.props;
+const pub = t.publications;
+---
+
+<section id={pub.id} class="section section--tint" aria-labelledby={`${pub.id}-titulo`}>
+  <div class="container">
+    <div class="head-row">
+      <div class="section-head">
+        <h2 id={`${pub.id}-titulo`} class="h2">{pub.title}</h2>
+        <p class="intro">{pub.intro}</p>
+      </div>
+      <div class="link-row">
+        {pub.links.map((link) => <a class="text-link" href={link.href}>{link.label}</a>)}
+      </div>
+    </div>
+
+    <div class="award">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12" r="7" /><path d="M11.5 17.5L9 29l7-3.5 7 3.5-2.5-11.5" /></svg>
+      <p><strong>{pub.award.name}</strong> {pub.award.rest}</p>
+    </div>
+
+    <ol class="papers" aria-label={t.ui.papersLabel}>
+      {pub.papers.map((paper) => (
+        <li class="row">
+          <p class="rail year">{paper.year}</p>
+          <div class="paper">
+            <h3 class="paper__title" lang={paper.titleLang}>{paper.title}</h3>
+            <p class="authors">
+              {paper.authors.map((author, index) => (
+                <>
+                  {author === AUTHOR_NAME ? <strong>{author}</strong> : author}
+                  {index < paper.authors.length - 1 ? '; ' : ''}
+                </>
+              ))}
+            </p>
+            <div class="venue">
+              <span class={paper.type === 'journal' ? 'tag tag--journal' : 'tag'}>
+                {paper.type === 'journal' ? t.ui.journal : t.ui.conference}
+              </span>
+              <span>{paper.venue}</span>
+              <a href={paper.link.href}>{paper.link.label}</a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="pub-block">
+      <h3 class="rail-title">{pub.talksTitle}</h3>
+      <ul class="talks">
+        {pub.talks.map((talk) => (
+          <li class="talk">
+            <p class="talk__meta">{talk.meta}</p>
+            <p class="talk__event">{talk.event}</p>
+            <p class="talk__title" lang={talk.titleLang}>{talk.title}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="pub-block">
+      <h3 class="rail-title">{pub.visitTitle}</h3>
+      <div class="visit">
+        <div class="visit__photo">
+          <img src={withBase('images/queens.jpg')} alt={pub.visit.alt} width="336" height="448" loading="lazy" />
+        </div>
+        <p>
+          {pub.visit.before}<em lang={pub.visit.talkLang}>{pub.visit.talk}</em>{pub.visit.after}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import type { SiteContent } from '../data/types';
+import { EMAIL, NAME, URLS } from '../data/shared';
+import { withBase } from '../lib/url';
+
+interface Props {
+  t: SiteContent;
+  title?: string;
+  noindex?: boolean;
+}
+
+const { t, title = t.meta.title, noindex = false } = Astro.props;
+const site = Astro.site ?? new URL('https://rfs-junior.github.io');
+
+const url = (path: string) => new URL(withBase(path), site).href;
+const canonical = url(t.path);
+const alternate = url(t.altPath);
+const ptUrl = t.lang === 'pt-BR' ? canonical : alternate;
+const enUrl = t.lang === 'en' ? canonical : alternate;
+const image = url('images/retrato.jpg');
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: NAME,
+  jobTitle: t.meta.jobTitle,
+  url: url(''),
+  image,
+  email: `mailto:${EMAIL}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Belém', addressRegion: 'PA', addressCountry: 'BR' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidade Federal do Pará' },
+  sameAs: [URLS.linkedin, URLS.github, URLS.gitlab, URLS.lattes, URLS.scholar],
+};
+---
+
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={t.meta.description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && <link rel="alternate" hreflang="pt-BR" href={ptUrl} />}
+    {!noindex && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={ptUrl} />}
+    <meta name="theme-color" content="#24112F" />
+    <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={withBase('sitemap-index.xml')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content={t.meta.ogLocale} />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap"
+    />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">{t.ui.skip}</a>
+    <slot />
+  </body>
+</html>

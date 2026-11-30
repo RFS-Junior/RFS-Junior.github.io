@@ -1,0 +1,54 @@
+---
+import type { SiteContent } from '../data/types';
+import { EMAIL, NAME } from '../data/shared';
+import { withBase } from '../lib/url';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { t } = Astro.props;
+const isPt = t.lang === 'pt-BR';
+const otherHref = withBase(t.altPath);
+---
+
+<header id="topo" class="dark">
+  <div class="container">
+    <nav class="nav" aria-label={t.ui.navLabel}>
+      <a class="monogram" href="#topo" aria-label={t.ui.homeLabel}>RF</a>
+      <div class="nav__links">
+        {t.nav.map((item) => <a class="nav__link" href={item.href}>{item.label}</a>)}
+        <div class="lang">
+          {isPt ? (
+            <>
+              <a href="#topo" aria-current="true" aria-label="Português">PT</a>
+              <a href={otherHref} lang="en" hreflang="en" aria-label="English">EN</a>
+            </>
+          ) : (
+            <>
+              <a href={otherHref} lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a>
+              <a href="#topo" aria-current="true" aria-label="English">EN</a>
+            </>
+          )}
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero__text">
+        <h1 class="hero__title">{NAME}</h1>
+        <p class="hero__role">{t.hero.role}</p>
+        <div class="hero__lede">
+          {t.hero.lede.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div class="hero__actions">
+          <a class="btn btn--accent" href={`mailto:${EMAIL}`}>{t.hero.contact}</a>
+          <a class="btn btn--ghost" href={`#${t.projects.id}`}>{t.hero.projects}</a>
+        </div>
+      </div>
+      <div class="hero__photo">
+        <img src={withBase('images/retrato.jpg')} alt={t.hero.photoAlt} width="320" height="400" fetchpriority="high" />
+      </div>
+    </div>
+  </div>
+</header>

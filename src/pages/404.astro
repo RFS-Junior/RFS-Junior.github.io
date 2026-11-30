@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import t from '../data/pt';
+import { withBase } from '../lib/url';
+---
+
+<Base t={t} title="Página não encontrada | Ronivaldo Ferreira" noindex>
+  <main id="conteudo" class="dark notfound">
+    <div class="container notfound__box">
+      <h1 class="h2">Página não encontrada</h1>
+      <p class="contact__lead" lang="pt-BR">O endereço pode ter mudado. Volte para a página inicial.</p>
+      <p class="contact__meta" lang="en">Page not found. The address may have changed.</p>
+      <div class="actions">
+        <a class="btn btn--accent" href={withBase('')}>Página inicial</a>
+        <a class="btn btn--ghost" href={withBase('en/')} lang="en">English</a>
+      </div>
+    </div>
+  </main>
+</Base>
