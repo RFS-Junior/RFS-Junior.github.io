@@ -93,7 +93,7 @@ const en: SiteContent = {
       tech: ['Python', 'BERTopic', 'Ollama', 'scikit-learn', 'Airflow', 'MLflow'],
     },
     otherTitle: 'Other projects',
-    otherNote: 'The health apps were built with Flutter and Firebase.',
+    otherNote: 'The applications were developed using Flutter and Firebase.',
     cards: [
       {
         title: 'FormHansen',
