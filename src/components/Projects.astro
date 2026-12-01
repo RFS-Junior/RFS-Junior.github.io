@@ -37,6 +37,7 @@ const f = p.feature;
             ))}
           </div>
           <p class="note">{f.note}</p>
+          <a class="code-link" href={f.codeLink.href}>{f.codeLink.label}</a>
         </div>
 
         <figure class="figure">
@@ -54,6 +55,7 @@ const f = p.feature;
           <div class="stream">
             <h4 class="h4">{stream.title}</h4>
             <p class="small-text">{stream.text}</p>
+            {stream.link && <a class="code-link" href={stream.link.href}>{stream.link.label}</a>}
           </div>
         ))}
       </div>

@@ -28,11 +28,26 @@ export interface Talk {
   titleLang?: string;
 }
 
-export interface Service {
-  icon: 'chat' | 'document' | 'pipeline' | 'chart';
+export interface Stream {
   title: string;
   text: string;
-  example: string;
+  /** Link opcional para o código (aparece abaixo do texto). */
+  link?: Link;
+}
+
+export interface Education {
+  tag: string;
+  period: string;
+  title: string;
+  institution: string;
+  text: string;
+}
+
+export interface Service {
+  icon: 'chat' | 'document' | 'pipeline' | 'device';
+  title: string;
+  text: string;
+  items: string[];
 }
 
 export interface SiteContent {
@@ -46,17 +61,17 @@ export interface SiteContent {
     skip: string;
     navLabel: string;
     homeLabel: string;
+    langLabel: string;
     techLabel: string;
     careerLabel: string;
     papersLabel: string;
     profilesLabel: string;
-    exampleLabel: string;
     backToTop: string;
     conference: string;
     journal: string;
   };
   nav: Link[];
-  hero: { role: string; lede: string[]; contact: string; projects: string; photoAlt: string };
+  hero: { role: string; lede: string[]; photoAlt: string };
   projects: {
     id: string;
     title: string;
@@ -68,6 +83,7 @@ export interface SiteContent {
       text: string;
       metrics: { value: string; label: string }[];
       note: string;
+      codeLink: Link;
       figure: {
         ariaLabel: string;
         labels: MapLabel[];
@@ -75,7 +91,7 @@ export interface SiteContent {
         captionLink: string;
         captionAfter: string;
       };
-      streams: { title: string; text: string }[];
+      streams: Stream[];
       tech: string[];
     };
     otherTitle: string;
@@ -92,9 +108,8 @@ export interface SiteContent {
     earlyTitle: string;
     early: { title: string; meta: string; text: string }[];
     eduTitle: string;
-    eduLabel: string;
-    education: { title: string; text: string }[];
-    langLabel: string;
+    education: Education[];
+    langTag: string;
     languages: { name: string; level: string }[];
   };
   publications: {
@@ -109,11 +124,18 @@ export interface SiteContent {
     visitTitle: string;
     visit: { alt: string; before: string; talk: string; talkLang?: string; after: string };
   };
-  services: { id: string; title: string; intro: string; items: Service[] };
+  services: {
+    id: string;
+    title: string;
+    intro: string;
+    items: Service[];
+    quote: { text: string; label: string; subject: string };
+  };
   contact: {
     id: string;
     title: string;
     lead: string;
+    button: string;
     location: string;
     profiles: { name: string; detail: string; href: string }[];
     copyright: string;

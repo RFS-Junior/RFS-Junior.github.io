@@ -16,6 +16,10 @@ export const URLS = {
   sbes2024: 'https://sol.sbc.org.br/index.php/sbes/article/view/30377',
   sbes2026: 'https://cbsoft.sbc.org.br/2026/pt/symposiums/sbes/educacao/papers/',
   tse2022: 'https://doi.org/10.1109/tse.2022.3208864',
+  // Repositórios públicos do Brasil Participativo
+  codeTopicModeling: 'https://gitlab.com/lappis-unb/decidimbr/servicos-de-dados/Modelos/topic-modeling/-/tree/main/bertopic',
+  codeEngagement: 'https://gitlab.com/lappis-unb/decidimbr/servicos-de-dados/Modelos/proposal-assistant/-/tree/main/discovery',
+  codeAssistant: 'https://gitlab.com/lappis-unb/decidimbr/servicos-de-dados/Modelos/proposal-assistant/-/tree/main/service',
 };
 
 export const TALK_2026 =

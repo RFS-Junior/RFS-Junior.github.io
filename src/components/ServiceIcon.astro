@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: 'chat' | 'document' | 'pipeline' | 'chart';
+  name: 'chat' | 'document' | 'pipeline' | 'device';
 }
 
 const { name } = Astro.props;
@@ -28,10 +28,10 @@ const { name } = Astro.props;
         <path d="M10 7h4.5a2 2 0 0 1 2 2v5" />
       </>
     )}
-    {name === 'chart' && (
+    {name === 'device' && (
       <>
-        <path d="M4 20h16" />
-        <path d="M7 16v-4M12 16V8M17 16v-6" />
+        <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+        <path d="M11 18.5h2" />
       </>
     )}
   </svg>

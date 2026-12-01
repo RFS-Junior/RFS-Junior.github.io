@@ -55,32 +55,34 @@ const resumes = e.resumes.filter((resume) => resume.href.trim() !== '');
       </ul>
     </div>
 
-    <div class="block">
-      <h3 class="rail-title">{e.eduTitle}</h3>
-      <div class="block__content split">
-        <div class="split__main">
-          <h4 class="label">{e.eduLabel}</h4>
-          <ul class="list">
-            {e.education.map((item) => (
-              <li>
-                <p class="entry__title">{item.title}</p>
-                <p class="list__text">{item.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div class="split__side">
-          <h4 class="label">{e.langLabel}</h4>
-          <dl class="list langs">
+    <div class="edu-panel">
+      <h3 class="edu-panel__title">{e.eduTitle}</h3>
+      <ul class="edu-grid">
+        {e.education.map((item) => (
+          <li class="edu-card">
+            <div class="edu-card__top">
+              <span class="pill pill--accent">{item.tag}</span>
+              <span class="edu-card__period">{item.period}</span>
+            </div>
+            <p class="edu-card__title">{item.title}</p>
+            <p class="edu-card__inst">{item.institution}</p>
+            <p class="edu-card__text">{item.text}</p>
+          </li>
+        ))}
+        <li class="edu-card">
+          <div class="edu-card__top">
+            <span class="pill pill--lilac">{e.langTag}</span>
+          </div>
+          <dl class="edu-langs">
             {e.languages.map((language) => (
               <div>
-                <dt>{language.name}</dt>
-                <dd>{language.level}</dd>
+                <dt class="edu-card__title">{language.name}</dt>
+                <dd class="edu-card__text">{language.level}</dd>
               </div>
             ))}
           </dl>
-        </div>
-      </div>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
