@@ -12,15 +12,25 @@ export const URLS = {
   gitlab: 'https://gitlab.com/junhfer',
   lattes: 'https://lattes.cnpq.br/3670423811311112',
   scholar: 'https://scholar.google.com/citations?user=eBmn6YQAAAAJ&hl=en',
-  eniac2025: 'https://sol.sbc.org.br/index.php/eniac/article/view/38761',
-  sbes2024: 'https://sol.sbc.org.br/index.php/sbes/article/view/30377',
-  sbes2026: 'https://cbsoft.sbc.org.br/2026/pt/symposiums/sbes/educacao/papers/',
   tse2022: 'https://doi.org/10.1109/tse.2022.3208864',
+  sbes2024: 'https://sol.sbc.org.br/index.php/sbes/article/view/30377',
+  eniac2025: 'https://sol.sbc.org.br/index.php/eniac/article/view/38761',
+  sbes2026: 'https://cbsoft.sbc.org.br/2026/pt/symposiums/sbes/educacao/papers/',
+  arxiv2026: 'https://arxiv.org/abs/2611.07951',
   // Repositórios públicos do Brasil Participativo
   codeTopicModeling: 'https://gitlab.com/lappis-unb/decidimbr/servicos-de-dados/Modelos/topic-modeling/-/tree/main/bertopic',
   codeEngagement: 'https://gitlab.com/lappis-unb/decidimbr/servicos-de-dados/Modelos/proposal-assistant/-/tree/main/discovery',
   codeAssistant: 'https://gitlab.com/lappis-unb/decidimbr/servicos-de-dados/Modelos/proposal-assistant/-/tree/main/service',
 };
 
-export const TALK_2026 =
-  'The Evolution of a Machine Learning Pipeline in the Public Sector: Requirements, Implementation, and Evaluation Criteria';
+export const BP_TECH = ['Python', 'BERTopic', 'Ollama', 'scikit-learn', 'Airflow', 'MLflow'];
+
+export const ARXIV_AUTHORS = [
+  'Ferreira, R.',
+  'Girard, V. C.',
+  'Souza, C. R. B.',
+  'Steinmacher, I.',
+  'Aguiar, C. S. R.',
+  'Cogo, F. R.',
+  'Pinto, G.',
+];

@@ -1,0 +1,152 @@
+---
+// Histórico de missões: lista de projetos à esquerda e detalhes da missão escolhida à direita.
+import type { Quest, SiteContent } from '../data/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { t } = Astro.props;
+const p = t.projects;
+const main = p.quests.filter((q) => q.main);
+const side = p.quests.filter((q) => !q.main);
+const firstId = p.quests[0].id;
+const panelId = (q: Quest) => `missao-${q.id}`;
+---
+
+<section id={p.id} class="section section--white" aria-labelledby={`${p.id}-title`}>
+  <div class="container">
+    <p class="kicker">{p.kicker}</p>
+    <h2 id={`${p.id}-title`} class="section__title">{p.title}</h2>
+    <p class="section__intro">{p.intro}</p>
+
+    <div class="quests" data-quests>
+      <div class="quests__list" role="group" aria-label={p.listLabel}>
+        <p class="label">{p.mainLabel}</p>
+        {
+          main.map((q) => (
+            <button
+              type="button"
+              class="quest-btn quest-btn--main"
+              aria-pressed={q.id === firstId ? 'true' : 'false'}
+              aria-controls={panelId(q)}
+              data-quest={q.id}
+            >
+              <span class="quest-btn__icon">
+                <Icon name={q.icon} size={24} strokeWidth={1.9} />
+              </span>
+              <span class="quest-btn__text">
+                <span class="quest-btn__title">{q.title}</span>
+                <span class="quest-btn__meta">{q.listMeta}</span>
+              </span>
+            </button>
+          ))
+        }
+        <p class="label quests__side">{p.sideLabel}</p>
+        {
+          side.map((q) => (
+            <button
+              type="button"
+              class="quest-btn"
+              aria-pressed={q.id === firstId ? 'true' : 'false'}
+              aria-controls={panelId(q)}
+              data-quest={q.id}
+            >
+              <span class="quest-btn__icon">
+                <Icon name={q.icon} size={22} strokeWidth={1.9} />
+              </span>
+              <span class="quest-btn__text">
+                <span class="quest-btn__title">{q.title}</span>
+                <span class="quest-btn__meta">{q.listMeta}</span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="quests__panel">
+        {
+          p.quests.map((q) => (
+            <article class="quest" id={panelId(q)} data-quest-panel={q.id} hidden={q.id !== firstId}>
+              <div>
+                <p class="tags">
+                  <span class="tag tag--dark">{q.main ? p.mainLabel : p.sideTag}</span>
+                  <span class="tag tag--outline">{p.doneTag}</span>
+                </p>
+                <h3 class="quest__title">{q.title}</h3>
+                <p class="quest__meta">{q.meta}</p>
+              </div>
+              <p class="quest__objective">
+                <strong>{p.objectiveLabel}</strong> {q.objective}
+              </p>
+              {q.rewards && (
+                <div>
+                  <p class="label">{p.rewardsLabel}</p>
+                  <div class="rewards">
+                    {q.rewards.map((r) => (
+                      <div class="reward">
+                        <p class="reward__value">{r.value}</p>
+                        <p class="reward__label">{r.label}</p>
+                      </div>
+                    ))}
+                  </div>
+                  {q.rewardNote && (
+                    <p class="rewards__note">
+                      {q.rewardNote.text} <a href={q.rewardNote.link.href}>{q.rewardNote.link.label}</a>
+                    </p>
+                  )}
+                </div>
+              )}
+              <div>
+                <p class="label">{p.doneItemsLabel}</p>
+                <ul class="checks checks--quest">
+                  {q.items.map((item) => (
+                    <li>
+                      <span class="check">
+                        <Icon name="check" size={14} strokeWidth={3} />
+                      </span>
+                      <span>
+                        {item.strong && <strong>{item.strong}</strong>}
+                        {item.text}
+                        {item.link && (
+                          <>
+                            {item.linkPrefix ?? ' · '}
+                            <a href={item.link.href}>{item.link.label}</a>
+                          </>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {q.tech && (
+                <ul class="chips" aria-label={p.techLabel}>
+                  {q.tech.map((name) => (
+                    <li>{name}</li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-quests]');
+  if (root) {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-quest]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-quest-panel]'));
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.questPanel !== button.dataset.quest;
+        });
+      });
+    });
+  }
+</script>

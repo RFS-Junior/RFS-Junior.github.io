@@ -5,9 +5,10 @@ Site pessoal em [Astro](https://astro.build), em português (`/`) e inglês (`/e
 ## Conteúdo
 
 - **Textos:** `src/data/pt.ts` e `src/data/en.ts` (edite os dois). Nome, e-mail e links ficam em `src/data/shared.ts`.
-- **Fotos:** `public/images/`, com `retrato.jpg` (topo, proporção 4:5) e `queens.jpg`.
-- **Currículos:** PDFs em `public/cv/` e o caminho em `experience.resumes` (ex.: `cv/ronivaldo-ferreira.pdf`). Sem caminho, o botão não aparece.
-- **Cores:** início de `src/styles/global.css`.
+- **Chat "Pergunte-me algo":** perguntas sugeridas e respostas prontas em `chat`, nos mesmos arquivos. Cada resposta tem a lista de começos de palavra (`stems`) que a escolhem.
+- **Fotos:** `public/images/avatar.jpg` (foto do chat, quadrada) e `retrato.jpg` (prévia em redes sociais).
+- **Fundo animado do topo:** posições em `src/data/clusters.ts`.
+- **Cores e estilos:** `src/styles/global.css` (cores no início do arquivo).
 
 ## Rodar localmente
 

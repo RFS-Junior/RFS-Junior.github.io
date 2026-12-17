@@ -1,0 +1,72 @@
+---
+// Conquistas desbloqueadas e registro de publicações.
+import type { SiteContent } from '../data/types';
+import { AUTHOR_NAME } from '../data/shared';
+import { ICONS } from '../lib/icons';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { t } = Astro.props;
+const a = t.achievements;
+---
+
+<section id={a.id} class="section section--soft" aria-labelledby={`${a.id}-title`}>
+  <div class="container">
+    <p class="kicker">{a.kicker}</p>
+    <h2 id={`${a.id}-title`} class="section__title">{a.title}</h2>
+    <p class="section__intro">{a.intro}</p>
+
+    <ul class="badges" aria-label={a.listLabel}>
+      {
+        a.badges.map((badge) => (
+          <li class:list={['badge', { 'badge--glow': badge.highlight }]}>
+            <svg class="badge__hex" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" />
+              <g transform="translate(20 20)" set:html={ICONS[badge.icon]} />
+            </svg>
+            <div class="badge__body">
+              <p class="badge__unlocked">{badge.unlocked}</p>
+              <h3 class="badge__title">{badge.title}</h3>
+              <p class="badge__text">{badge.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="papers__head">
+      <h3 class="papers__title">{a.papersTitle}</h3>
+      <div class="papers__links">
+        {a.links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </div>
+    </div>
+    <ol class="papers" aria-label={a.papersLabel}>
+      {
+        a.papers.map((paper) => (
+          <li class="paper">
+            <p class="paper__year">{paper.year}</p>
+            <div class="paper__body">
+              <h4 class="paper__title" lang={paper.titleLang}>
+                {paper.title}
+              </h4>
+              <p class="paper__meta">
+                {paper.authors.map((name, i) => (
+                  <>
+                    {i > 0 && '; '}
+                    {name === AUTHOR_NAME ? <strong>{name}</strong> : name}
+                  </>
+                ))}
+                {' · '}
+                {paper.venue}
+                {' · '}
+                <a href={paper.link.href}>{paper.link.label}</a>
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

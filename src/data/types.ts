@@ -3,11 +3,68 @@ export interface Link {
   href: string;
 }
 
-export interface MapLabel {
+/** Uma resposta pronta do chat "Pergunte-me algo". */
+export interface ChatAnswer {
+  /** Começos de palavras (sem acento, minúsculas) que levam a esta resposta. */
+  stems: string[];
   text: string;
-  x: number;
-  y: number;
-  anchor: 'start' | 'middle' | 'end';
+  action: string;
+  href: string;
+}
+
+export type ChatKey = 'privacy' | 'services' | 'projects' | 'publications' | 'experience' | 'languages' | 'contact';
+
+export interface Mission {
+  icon: 'chat' | 'chart' | 'device';
+  label: string;
+  title: string;
+  text: string;
+  items: string[];
+}
+
+export interface QuestItem {
+  /** Início em negrito, opcional. */
+  strong?: string;
+  text: string;
+  link?: Link;
+  /** Texto antes do link. Padrão: ' · '. */
+  linkPrefix?: string;
+}
+
+export interface Quest {
+  id: string;
+  main?: boolean;
+  icon: 'star' | 'heart' | 'utensils' | 'shield' | 'list';
+  title: string;
+  /** Linha curta na lista de missões. */
+  listMeta: string;
+  /** Linha abaixo do título, no painel. */
+  meta: string;
+  objective: string;
+  rewards?: { value: string; label: string }[];
+  rewardNote?: { text: string; link: Link };
+  items: QuestItem[];
+  tech?: string[];
+}
+
+export interface Phase {
+  kind: 'job' | 'check' | 'lock';
+  period: string;
+  title: string;
+  org?: string;
+  text?: string;
+  /** Marca a fase atual (selo e pulso no mapa). */
+  current?: boolean;
+  link?: Link;
+}
+
+export interface Badge {
+  icon: 'book' | 'file' | 'award' | 'landmark' | 'mic' | 'globe';
+  unlocked: string;
+  title: string;
+  text: string;
+  /** Destaque com brilho na borda. */
+  highlight?: boolean;
 }
 
 export interface Paper {
@@ -16,38 +73,8 @@ export interface Paper {
   /** Idioma do título, quando diferente do idioma da página (ex.: 'en'). */
   titleLang?: string;
   authors: string[];
-  type: 'conference' | 'journal';
   venue: string;
   link: Link;
-}
-
-export interface Talk {
-  meta: string;
-  event: string;
-  title: string;
-  titleLang?: string;
-}
-
-export interface Stream {
-  title: string;
-  text: string;
-  /** Link opcional para o código (aparece abaixo do texto). */
-  link?: Link;
-}
-
-export interface Education {
-  tag: string;
-  period: string;
-  title: string;
-  institution: string;
-  text: string;
-}
-
-export interface Service {
-  icon: 'chat' | 'document' | 'pipeline' | 'device';
-  title: string;
-  text: string;
-  items: string[];
 }
 
 export interface SiteContent {
@@ -62,77 +89,75 @@ export interface SiteContent {
     navLabel: string;
     homeLabel: string;
     langLabel: string;
-    techLabel: string;
-    careerLabel: string;
-    papersLabel: string;
     profilesLabel: string;
     backToTop: string;
-    conference: string;
-    journal: string;
   };
   nav: Link[];
-  hero: { role: string; lede: string[]; photoAlt: string };
-  projects: {
-    id: string;
+  hero: { role: string; lede: string[] };
+  chat: {
     title: string;
-    intro: string;
-    feature: {
-      title: string;
-      meta: string;
-      subtitle: string;
-      text: string;
-      metrics: { value: string; label: string }[];
-      note: string;
-      codeLink: Link;
-      figure: {
-        ariaLabel: string;
-        labels: MapLabel[];
-        captionBefore: string;
-        captionLink: string;
-        captionAfter: string;
-      };
-      streams: Stream[];
-      tech: string[];
-    };
-    otherTitle: string;
-    otherNote: string;
-    cards: { title: string; meta: string; text: string }[];
-  };
-  experience: {
-    id: string;
-    title: string;
-    intro: string;
-    /** Botões de currículo. Sem href, o botão não aparece. */
-    resumes: Link[];
-    jobs: { dates: string; role: string; org: string; text: string }[];
-    earlyTitle: string;
-    early: { title: string; meta: string; text: string }[];
-    eduTitle: string;
-    education: Education[];
-    langTag: string;
-    languages: { name: string; level: string }[];
-  };
-  publications: {
-    id: string;
-    title: string;
-    intro: string;
-    links: Link[];
-    award: { name: string; rest: string };
-    papers: Paper[];
-    talksTitle: string;
-    talks: Talk[];
-    visitTitle: string;
-    visit: { alt: string; before: string; talk: string; talkLang?: string; after: string };
+    subtitle: string;
+    photoAlt: string;
+    inputLabel: string;
+    placeholder: string;
+    button: string;
+    examplesLabel: string;
+    examples: string[];
+    /** Pergunta já respondida quando a página abre. */
+    initial: string;
+    answers: Record<ChatKey, ChatAnswer>;
+    fallback: Omit<ChatAnswer, 'stems'>;
   };
   services: {
     id: string;
+    kicker: string;
     title: string;
     intro: string;
-    items: Service[];
-    quote: { text: string; label: string; subject: string };
+    listLabel: string;
+    includedLabel: string;
+    items: Mission[];
+    cta: { label: string; note: string; subject: string };
+  };
+  projects: {
+    id: string;
+    kicker: string;
+    title: string;
+    intro: string;
+    listLabel: string;
+    mainLabel: string;
+    sideLabel: string;
+    sideTag: string;
+    doneTag: string;
+    objectiveLabel: string;
+    rewardsLabel: string;
+    doneItemsLabel: string;
+    techLabel: string;
+    quests: Quest[];
+  };
+  journey: {
+    id: string;
+    kicker: string;
+    title: string;
+    intro: string;
+    listLabel: string;
+    currentLabel: string;
+    phases: Phase[];
+  };
+  achievements: {
+    id: string;
+    kicker: string;
+    title: string;
+    intro: string;
+    listLabel: string;
+    badges: Badge[];
+    papersTitle: string;
+    papersLabel: string;
+    links: Link[];
+    papers: Paper[];
   };
   contact: {
     id: string;
+    kicker: string;
     title: string;
     lead: string;
     button: string;

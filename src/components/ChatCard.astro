@@ -1,0 +1,113 @@
+---
+// Chat "Pergunte-me algo": respostas prontas, escolhidas pelas palavras da pergunta.
+import type { SiteContent } from '../data/types';
+import { classify } from '../lib/chat';
+import { withBase } from '../lib/url';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { t } = Astro.props;
+const c = t.chat;
+const firstKey = classify(c.initial, c.answers);
+const first = firstKey ? c.answers[firstKey] : c.fallback;
+const data = JSON.stringify({ answers: c.answers, fallback: c.fallback });
+---
+
+<section class="chat" aria-labelledby="chat-title" data-chat>
+  <div class="chat__head">
+    <img class="chat__photo" src={withBase('images/avatar.jpg')} alt={c.photoAlt} width="104" height="104" />
+    <div>
+      <h2 id="chat-title" class="chat__title">{c.title}</h2>
+      <p class="chat__subtitle">{c.subtitle}</p>
+    </div>
+  </div>
+
+  <form class="chat__form" data-chat-form>
+    <label class="sr-only" for="chat-input">{c.inputLabel}</label>
+    <input id="chat-input" class="chat__input" type="text" autocomplete="off" placeholder={c.placeholder} data-chat-input />
+    <button class="chat__send" type="submit">{c.button}</button>
+  </form>
+
+  <div class="chat__chips" role="group" aria-label={c.examplesLabel}>
+    {c.examples.map((question) => <button type="button" class="chat__chip" data-chat-q={question}>{question}</button>)}
+  </div>
+
+  <div class="chat__answer">
+    <p class="chat__asked" data-chat-asked>{c.initial}</p>
+    <p class="chat__text"><span data-chat-text>{first.text}</span><span class="chat__caret" aria-hidden="true" hidden data-chat-caret></span></p>
+    <a class="chat__action" href={first.href} data-chat-action>{first.action}</a>
+  </div>
+  <p class="sr-only" aria-live="polite" data-chat-live></p>
+  <script type="application/json" is:inline data-chat-data set:html={data} />
+</section>
+
+<script>
+  import { classify } from '../lib/chat';
+  import type { ChatAnswer, ChatKey } from '../data/types';
+
+  type Reply = Omit<ChatAnswer, 'stems'>;
+
+  const root = document.querySelector<HTMLElement>('[data-chat]');
+  if (root) {
+    const data = JSON.parse(root.querySelector('[data-chat-data]')?.textContent || '{}') as {
+      answers: Record<ChatKey, ChatAnswer>;
+      fallback: Reply;
+    };
+    const form = root.querySelector<HTMLFormElement>('[data-chat-form]')!;
+    const input = root.querySelector<HTMLInputElement>('[data-chat-input]')!;
+    const asked = root.querySelector<HTMLElement>('[data-chat-asked]')!;
+    const text = root.querySelector<HTMLElement>('[data-chat-text]')!;
+    const caret = root.querySelector<HTMLElement>('[data-chat-caret]')!;
+    const action = root.querySelector<HTMLAnchorElement>('[data-chat-action]')!;
+    const live = root.querySelector<HTMLElement>('[data-chat-live]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer = 0;
+
+    const answer = (question: string) => {
+      const key = classify(question, data.answers);
+      const reply: Reply = key ? data.answers[key] : data.fallback;
+      window.clearInterval(timer);
+      asked.textContent = question;
+      action.textContent = reply.action;
+      action.setAttribute('href', reply.href);
+      action.hidden = true;
+      live.textContent = '';
+
+      const finish = () => {
+        text.textContent = reply.text;
+        caret.hidden = true;
+        action.hidden = false;
+        live.textContent = reply.text;
+      };
+      if (reduce.matches) {
+        finish();
+        return;
+      }
+      let shown = 0;
+      text.textContent = '';
+      caret.hidden = false;
+      timer = window.setInterval(() => {
+        shown = Math.min(reply.text.length, shown + 3);
+        text.textContent = reply.text.slice(0, shown);
+        if (shown >= reply.text.length) {
+          window.clearInterval(timer);
+          finish();
+        }
+      }, 24);
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const question = input.value.trim();
+      if (!question) return;
+      input.value = '';
+      answer(question);
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-chat-q]').forEach((button) => {
+      button.addEventListener('click', () => answer(button.dataset.chatQ || button.textContent || ''));
+    });
+  }
+</script>

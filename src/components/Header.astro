@@ -1,7 +1,10 @@
 ---
 import type { SiteContent } from '../data/types';
-import { NAME, URLS } from '../data/shared';
+import { NAME } from '../data/shared';
 import { withBase } from '../lib/url';
+import ClusterField from './ClusterField.astro';
+import ChatCard from './ChatCard.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   t: SiteContent;
@@ -12,49 +15,41 @@ const isPt = t.lang === 'pt-BR';
 const otherHref = withBase(t.altPath);
 ---
 
-<header id="topo" class="dark">
-  <div class="container">
+<header id="inicio" class="hero dark">
+  <ClusterField />
+  <div class="container hero__inner">
     <nav class="nav" aria-label={t.ui.navLabel}>
-      <a class="monogram" href="#topo" aria-label={t.ui.homeLabel}>RF</a>
+      <a class="monogram" href="#inicio" aria-label={t.ui.homeLabel}>RF</a>
       <div class="nav__links">
         {t.nav.map((item) => <a class="nav__link" href={item.href}>{item.label}</a>)}
-        <div class="lang" role="group" aria-label={t.ui.langLabel}>
-          <svg class="lang__icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M3 12h18" />
-            <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z" />
-          </svg>
-          {isPt ? (
+      </div>
+      <div class="lang" role="group" aria-label={t.ui.langLabel}>
+        <Icon name="lang" size={18} strokeWidth={1.8} class="lang__icon" />
+        {
+          isPt ? (
             <>
-              <a href="#topo" aria-current="true" lang="pt-BR">Português</a>
+              <a href="#inicio" aria-current="true" lang="pt-BR">Português</a>
               <a href={otherHref} lang="en" hreflang="en">English</a>
             </>
           ) : (
             <>
               <a href={otherHref} lang="pt-BR" hreflang="pt-BR">Português</a>
-              <a href="#topo" aria-current="true" lang="en">English</a>
+              <a href="#inicio" aria-current="true" lang="en">English</a>
             </>
-          )}
-        </div>
+          )
+        }
       </div>
     </nav>
 
-    <div class="hero">
+    <div class="hero__grid">
       <div class="hero__text">
         <h1 class="hero__title">{NAME}</h1>
         <p class="hero__role">{t.hero.role}</p>
         <div class="hero__lede">
           {t.hero.lede.map((paragraph) => <p>{paragraph}</p>)}
         </div>
-        <div class="hero__links">
-          <a href={URLS.linkedin}>LinkedIn</a>
-          <a href={URLS.github}>GitHub</a>
-          <a href={URLS.scholar}>Google Scholar</a>
-        </div>
       </div>
-      <div class="hero__photo">
-        <img src={withBase('images/retrato.jpg')} alt={t.hero.photoAlt} width="320" height="400" fetchpriority="high" />
-      </div>
+      <ChatCard t={t} />
     </div>
   </div>
 </header>

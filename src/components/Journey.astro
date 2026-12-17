@@ -1,0 +1,80 @@
+---
+// Mapa da jornada: duas linhas da esquerda para a direita (fases 1–6 e 7–11) no computador,
+// e uma linha vertical no celular. Cada fase mostra o seu card, alternando acima e abaixo.
+import type { SiteContent } from '../data/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { t } = Astro.props;
+const j = t.journey;
+const total = j.phases.length;
+
+const layout = (index: number) => {
+  const n = index + 1;
+  const firstRow = n <= 6;
+  const col = firstRow ? n : n - 6;
+  const last = n === 6 || n === total;
+  return {
+    n,
+    col,
+    row: firstRow ? 1 : 5,
+    side: n % 2 === 0 ? 'above' : 'below',
+    align: col === 1 ? 'start' : n === 6 ? 'end' : 'center',
+    line: !last,
+  };
+};
+---
+
+<section id={j.id} class="section dark" aria-labelledby={`${j.id}-title`}>
+  <div class="container">
+    <p class="kicker">{j.kicker}</p>
+    <h2 id={`${j.id}-title`} class="section__title">{j.title}</h2>
+    <p class="section__intro">{j.intro}</p>
+
+    <ol class="journey" aria-label={j.listLabel}>
+      {
+        j.phases.map((phase, index) => {
+          const l = layout(index);
+          return (
+            <li class={`phase phase--${l.side} phase--${l.align}`} style={`--col:${l.col};--row:${l.row}`}>
+              <div class="phase__node">
+                {l.line && (
+                  <svg class="phase__line" aria-hidden="true" focusable="false">
+                    <line class="phase__base" x1="0" y1="4" x2="100%" y2="4" />
+                    <line class="phase__march" x1="0" y1="4" x2="100%" y2="4" />
+                  </svg>
+                )}
+                <span class={`node node--${phase.kind}`} aria-hidden="true">
+                  {phase.current && <span class="node__pulse" />}
+                  {phase.kind === 'job' && l.n}
+                  {phase.kind === 'check' && <Icon name="flag" size={24} strokeWidth={2} />}
+                  {phase.kind === 'lock' && <Icon name="lock" size={22} strokeWidth={2} />}
+                </span>
+              </div>
+              <div class="phase__slot">
+                <span class="phase__stem" aria-hidden="true" />
+                <div class:list={['phase__card', { 'is-current': phase.current, 'is-open': phase.kind === 'lock' }]}>
+                  <p class="phase__period">
+                    <span>{phase.period}</span>
+                    {phase.current && <span class="phase__tag">{j.currentLabel}</span>}
+                  </p>
+                  <h3 class="phase__title">{phase.title}</h3>
+                  {phase.org && <p class="phase__org">{phase.org}</p>}
+                  {phase.text && <p class="phase__text">{phase.text}</p>}
+                  {phase.link && (
+                    <a class="phase__link" href={phase.link.href}>
+                      {phase.link.label}
+                    </a>
+                  )}
+                </div>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</section>

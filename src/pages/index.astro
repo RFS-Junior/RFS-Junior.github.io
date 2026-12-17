@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
-import Projects from '../components/Projects.astro';
-import Experience from '../components/Experience.astro';
-import Publications from '../components/Publications.astro';
 import Services from '../components/Services.astro';
+import Quests from '../components/Quests.astro';
+import Journey from '../components/Journey.astro';
+import Achievements from '../components/Achievements.astro';
 import Contact from '../components/Contact.astro';
 import t from '../data/pt';
 ---
@@ -12,10 +12,10 @@ import t from '../data/pt';
 <Base t={t}>
   <Header t={t} />
   <main id="conteudo">
-    <Projects t={t} />
-    <Experience t={t} />
-    <Publications t={t} />
     <Services t={t} />
+    <Quests t={t} />
+    <Journey t={t} />
+    <Achievements t={t} />
   </main>
   <Contact t={t} />
 </Base>

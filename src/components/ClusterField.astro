@@ -1,0 +1,30 @@
+---
+// Fundo animado do topo: pontos espalhados que se reúnem em clusters em volta de um centro.
+import { CLUSTERS, NOISE } from '../data/clusters';
+---
+
+<div class="hero__bg" aria-hidden="true">
+  <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" focusable="false">
+    {
+      CLUSTERS.map((c) => (
+        <g class="cl" opacity={c.opacity} style={`color:${c.color};--d:${c.d}s;--t:${c.t}s`}>
+          <g class="cl-links" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45">
+            {c.points.map((p) => (
+              <line pathLength="1" x1={c.cx} y1={c.cy} x2={p.x} y2={p.y} />
+            ))}
+          </g>
+          <circle class="cl-core" cx={c.cx} cy={c.cy} r="11" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.6" />
+          <circle class="cl-core" cx={c.cx} cy={c.cy} r="1.8" fill="currentColor" opacity="0.6" />
+          <g class="cl-pts" fill="currentColor">
+            {c.points.map((p) => (
+              <circle cx={p.x} cy={p.y} r={p.r} style={`--x:${p.dx}px;--y:${p.dy}px`} />
+            ))}
+          </g>
+        </g>
+      ))
+    }
+    <g class="cl-noise" fill="#B9A3E3" opacity="0.45">
+      {NOISE.map((n) => <circle cx={n.x} cy={n.y} r={n.r} style={`--x:${n.dx}px;--y:${n.dy}px;--d:${n.d}s;--t:${n.t}s`} />)}
+    </g>
+  </svg>
+</div>
