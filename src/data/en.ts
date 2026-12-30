@@ -1,7 +1,7 @@
 import type { SiteContent } from './types';
 import { ARXIV_AUTHORS, BP_TECH, EMAIL, URLS } from './shared';
 
-const en: SiteContent = {
+const en = {
   lang: 'en',
   path: 'en/',
   altPath: '',
@@ -446,6 +446,6 @@ const en: SiteContent = {
     ],
     copyright: '© 2026 Ronivaldo Ferreira',
   },
-};
+} as const satisfies SiteContent;
 
 export default en;
