@@ -30,6 +30,9 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Verificar tipos
+        run: npm run check
+
       - name: Gerar o site
         run: npm run build
 

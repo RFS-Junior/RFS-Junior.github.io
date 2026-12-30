@@ -4,3 +4,6 @@ dist/
 .DS_Store
 .env
 *.log
+
+# Issues, specs e anotações pessoais: só locais, nunca publicadas
+.scratch/

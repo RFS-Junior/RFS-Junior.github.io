@@ -17,10 +17,13 @@ Requer Node.js 22 ou mais recente.
 ```bash
 npm install
 npm run dev     # http://localhost:4321
+npm run check   # verifica os tipos e a paridade entre os idiomas
 npm run build   # gera dist/
 ```
 
 ## Publicação
+
+As mudanças entram na `main` por pull request, depois que `npm run check` e `npm run build` passam.
 
 O workflow `.github/workflows/deploy.yml` publica em <https://rfs-junior.github.io>. Em **Settings › Pages**, a fonte precisa ser **GitHub Actions**.
 

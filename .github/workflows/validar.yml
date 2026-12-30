@@ -1,0 +1,37 @@
+name: Validar pull request
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Conferir que .scratch/ não foi versionada
+        run: |
+          if [ -n "$(git ls-files .scratch)" ]; then
+            echo "::error::.scratch/ é local e não pode entrar no repositório."
+            exit 1
+          fi
+
+      - name: Preparar o Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Verificar tipos
+        run: npm run check
+
+      - name: Gerar o site
+        run: npm run build
