@@ -1,7 +1,7 @@
 // Dados que não mudam entre as versões em português e inglês.
 
 export const NAME = 'Ronivaldo Ferreira';
-export const EMAIL = 'ronivaldo.junor@icen.ufpa.br';
+export const EMAIL = 'ronivaldo.junior@icen.ufpa.br';
 
 /** Como o seu nome aparece nas listas de autores (fica em negrito). */
 export const AUTHOR_NAME = 'Ferreira, R.';
