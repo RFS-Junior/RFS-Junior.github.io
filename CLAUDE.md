@@ -39,7 +39,7 @@ Quando um agente executa `dev` ou `preview`, o servidor pode continuar em segund
 - `src/data/shared.ts` guarda o que é igual nos dois idiomas (e-mail, URLs, listas de autores e tecnologias). `NAME` também está lá, mas o nome se repete em textos de `pt.ts` e `en.ts` e no título de `404.astro`.
 - Textos fora dos arquivos de idioma: a página `404.astro` (bilíngue), a sigla e os nomes dos idiomas em `Header.astro` e os dados estruturados (cidade e universidade) em `Base.astro`.
 
-**Seções, chaves e tipos têm nomes diferentes.** As definições estão em `GLOSSARY.md`.
+**Seções, chaves e tipos têm nomes diferentes.**
 
 | Seção (id em pt / en) | Componente | Chave em `SiteContent` | Tipo dos itens |
 | --- | --- | --- | --- |
@@ -71,16 +71,6 @@ Quando um agente executa `dev` ou `preview`, o servidor pode continuar em segund
 
 **JavaScript no navegador** fica em blocos `<script>` dos próprios componentes, que localizam os elementos por atributos `data-*`.
 
-## Agent skills
+## Anotações locais
 
-### Issue tracker
-
-Issues e specs são arquivos markdown em `.scratch/<feature>/`, uma pasta pessoal, ignorada pelo git, que fica fora de commits e PRs. Leia `docs/agents/issue-tracker.md` antes de criar, assumir ou encerrar uma issue.
-
-### Triage labels
-
-Valores de `Status:` e `Category:` das issues, incluindo os de encerramento. Veja `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Contexto único: vocabulário em `GLOSSARY.md`; decisões em `docs/adr/`, criado quando houver a primeira. Veja `docs/agents/domain.md`.
+`.scratch/` guarda issues e specs pessoais em markdown. A pasta é ignorada pelo git e fica fora de commits e PRs, porque o repositório é público: não use `git add -f` nela nem copie trechos dela para commits ou PRs. O git não guarda cópia; peça autorização ao mantenedor antes de rodar `git clean` com `-x` ou `-X`.
